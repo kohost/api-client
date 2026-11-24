@@ -3,32 +3,6 @@ import type { FromSchema } from "json-schema-to-ts";
 import { ledgerAnnotationProperties } from "./costEntry";
 import { mediaFileSchema } from "./mediaFile";
 
-// One bill line is a discriminated union on `type`, so `lines.items` is their
-// `oneOf`. The two branches are disjoint via the `type` const plus
-// `additionalProperties: false`, so a line validates against exactly one.
-//
-// A cost line always names its entry by `costId`; `source` says which
-// collection to look it up in. A `ticket` line resolves through
-// `(ticketId, costId)`, a ticket-less line (`adhoc`, or `contract` for an
-// entry a Service contract minted) reads `costId` straight off the costs
-// collection with `ticketId` null. The claim path is what pairs the two, since
-// JSON Schema cannot state the pairing without splitting the branch and
-// breaking the `type` discriminator every reader keys off.
-//
-// While the bill is a draft the line carries only the reference, the picked
-// `categoryId`, and any draft-time adjustment; the customer-facing `amount`,
-// `description`, and `categoryName` are live-read from the claimed entry and
-// snapshotted onto the line at mark-sent. The billed amount is the marked-up
-// actual (or the `adjustedAmount` override, floored at zero) — vendor truth on
-// the entry is never touched.
-//
-// `vendorCost`, `vendorId` and `hasActual` are a derived snapshot of that
-// vendor truth, written at mark-sent beside `amount` and re-patched when a
-// late actual lands on the claimed entry, so the transactions view and period
-// margin read one collection. `propertyId` and `ticketNumber` are snapshotted
-// beside them so that reader can address the source ticket's property without
-// resolving the ticket. The entry stays the source of truth; the vendor
-// invoice number and files are read live from it, never snapshotted.
 const costLineSchema = {
   type: "object",
   additionalProperties: false,
@@ -181,12 +155,6 @@ const costLineSchema = {
   },
 } as const;
 
-// A manual line is a literal customer-facing row with no markup math: a
-// `description` and `amount` (which may be negative, serving as a credit) and
-// an optional `propertyId`. The independent internal fields — informational
-// `cost` (never derives the amount), `vendorId`, the vendor-invoice file, and
-// `vendorInvoiceNumber`, the Ledger note and the Vendor payment — are redacted
-// org-side via `canSeeCostSplit` and stay editable in any bill state.
 const manualLineSchema = {
   type: "object",
   additionalProperties: false,

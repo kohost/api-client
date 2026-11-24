@@ -1,15 +1,3 @@
-/**
- * The KFC stats date-window contract, shared verbatim by the API endpoint and
- * the admin console so a `from`/`to` pair means the same window on both sides.
- * The server owns the authoritative resolution — it layers range validation and
- * instant conversion on top — while the client owns the preset and comparison
- * math the server has no notion of. Both must agree on the *constants and the
- * fallback*, though: the default view carries no dates in the URL, so the client
- * has to reconstruct the exact window the server would have chosen. Publishing
- * them once here is what keeps the two from silently disagreeing when the window
- * default or the anchor zone changes.
- */
-
 /** Calendar-day windows are anchored to this fixed zone (#360). */
 export const KFC_STATS_TIMEZONE = "America/Los_Angeles";
 
@@ -31,8 +19,6 @@ export interface KfcStatsWindowBounds {
 
 const DAY_MS = 86_400_000;
 
-// Civil-date arithmetic on UTC-anchored instants so a day shift never drifts
-// across a DST boundary; only the calendar fields are ever read back out.
 function shiftDateLabel(label: string, days: number): string {
   const [year, month, day] = label.split("-").map(Number);
   const shifted = new Date(Date.UTC(year, month - 1, day) + days * DAY_MS);

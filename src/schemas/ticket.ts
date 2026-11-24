@@ -8,11 +8,8 @@ import {
 } from "./costEntry";
 import type { mediaFileSchema } from "./mediaFile";
 
-// Rich-text node vocabulary for parsedBody.content (ADR 0012). Deliberately
-// fixed-depth rather than recursive: json-schema-to-ts cannot derive types
-// from self-referencing schemas, so nested lists are excluded. These consts
-// must not be exported — the model generator treats the first export ending
-// in "Schema" as the entity schema.
+// Fixed-depth rather than recursive: json-schema-to-ts cannot derive types
+// from self-referencing schemas, so nested lists are excluded.
 const richTextTextNode = {
   type: "object",
   additionalProperties: false,
@@ -120,25 +117,12 @@ const richTextOrderedListNode = {
   },
 } as const;
 
-// A cost entry reaches a client in one of two shapes, and both are valid wire
-// payloads a `Ticket` model must accept. A Facilities Manager or superadmin
-// receives the stored entry (`fullCostEntry`): the customer `price`, the vendor
-// `estimate`, `markup`, and an optional `actual`. Every other viewer receives
-// the redacted projection (`redactedCostEntry`) the API builds field-by-field —
-// the stored price as a bare amount, never the vendor cost or markup behind it
-// (see `redactCostEntry`/`applyTicketVisibility` in the API). The two are
-// disjoint (each forbids the other's discriminating fields via
-// `additionalProperties`, and `price` is an object on one and an integer on the
-// other), so `costs.items` is their `oneOf`.
 const fullCostEntrySchema = {
   type: "object",
   additionalProperties: false,
   required: costEntryRequired,
   properties: {
     ...costEntryProperties,
-    // Both amounts are null together on a Pending cost: an entry a Facilities
-    // Manager recorded before the vendor quoted it. Nothing prices until the first
-    // amount lands, which seeds the estimate and derives the price from it.
     price: nullableMoney(
       "The authoritative customer price, what the org is charged, what the " +
         "approval gate totals, and what a bill line bills. Seeded at pricing " +
@@ -179,8 +163,6 @@ const fullCostEntrySchema = {
         "null on entries recorded before the date existed. Overwritten in " +
         "place when the vendor slips. Survives redaction.",
     },
-    // A ticket cost can also be voided, which the standalone kind has no
-    // ticket to be withdrawn from.
     billingReview: costBillingReview([
       "writtenOff",
       "voided",
@@ -279,13 +261,6 @@ const redactedCostEntrySchema = {
   },
 } as const;
 
-// A Work item is a scheduled performance of work on the ticket — who is coming,
-// when, and what for. Timing is wall-clock at the property, not an instant: vendors
-// commit to "Thursday" as often as to "Thursday at 10", and an instant would
-// force a fake time on the day-only case and drift a day across the property's
-// timezone on every render. `date` and `time` therefore mean exactly what the
-// building reads off them, and the conversation event can be minted without
-// resolving a timezone at all.
 const workItemSchema = {
   type: "object",
   additionalProperties: false,
@@ -1140,14 +1115,6 @@ export type TicketCostBillingReviewEntry = NonNullable<
   TicketCostEntry["billingReview"]
 >[number];
 
-// The runtime `costs.items` schema is a `oneOf` so a `Ticket` model validates
-// both wire shapes a read can return (see the schema comment), which makes the
-// derived element type a `full | redacted` union. A stored ticket, though, only
-// ever holds the full shape — the redacted projection exists solely at the API
-// read seam (`redactTicketCostSplit`, which casts through `unknown`). Model and
-// write-path consumers reason about the stored document, so `costs` is narrowed
-// back to the full entry here; the redacted shape stays a validation-only
-// concern rather than leaking into every `ticket.costs` dereference.
 export type TicketSchema = Omit<TicketSchemaBase, "costs"> & {
   costs?: TicketCostEntry[];
 };

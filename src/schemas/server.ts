@@ -26,11 +26,11 @@ export const serverSchema = {
       items: {
         type: "object",
         properties: {
-          name: { type: "string" }, // eth0, eno1, etc.
+          name: { type: "string" },
           mac: { type: "string" },
           ipv4: { type: "array", items: { type: "string" } },
           ipv6: { type: "array", items: { type: "string" } },
-          state: { type: "string" }, // up, down
+          state: { type: "string" },
         },
       },
     },
@@ -39,11 +39,11 @@ export const serverSchema = {
       items: {
         type: "object",
         properties: {
-          id: { type: "string" }, // container ID
-          name: { type: "string" }, // container name
-          image: { type: "string" }, // image:tag
-          status: { type: "string" }, // running, exited, restarting
-          state: { type: "string" }, // healthy, unhealthy, none
+          id: { type: "string" },
+          name: { type: "string" },
+          image: { type: "string" },
+          status: { type: "string" },
+          state: { type: "string" },
           restartCount: { type: "integer" },
           startedAt: { $ref: "definitions.json#/definitions/date" },
         },
@@ -54,7 +54,6 @@ export const serverSchema = {
       properties: {
         dockerVersion: { type: "string" },
         kernelVersion: { type: "string" },
-        // other host-level software versions
       },
     },
     hostname: {
@@ -123,12 +122,12 @@ export const serverSchema = {
       type: "object",
       properties: {
         cpuCores: { type: "integer" },
-        memoryTotal: { type: "integer" }, // bytes
-        diskTotal: { type: "integer" }, // bytes
+        memoryTotal: { type: "integer" },
+        diskTotal: { type: "integer" },
       },
     },
     timezone: {
-      type: "string", // America/New_York, etc.
+      type: "string",
     },
   },
   required: ["id", "type"],

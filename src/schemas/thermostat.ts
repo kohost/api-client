@@ -28,7 +28,8 @@ export const thermostatSchema = {
     },
     propertyId: {
       type: "string",
-      description: "ID of the property this entity belongs to. Optional — used as a per-document filter inside the org-scoped database.",
+      description:
+        "ID of the property this entity belongs to. Optional — used as a per-document filter inside the org-scoped database.",
     },
     name: {
       $ref: "definitions.json#/definitions/name",
@@ -193,7 +194,6 @@ export const thermostatSchema = {
       type: "boolean",
       description: "Local thermostat controls active or not",
     },
-    // deprecated, use alerts instead
     equipment: {
       type: "object",
       properties: {

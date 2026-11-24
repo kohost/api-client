@@ -1,15 +1,3 @@
-/**
- * The bill rules the API and the app must apply identically: the rate a bill
- * taxes at, its grand total, and the date it reads as effective. The API's send
- * gate, its PDF render and its cross-org sort key all derive from these, and so
- * does every total the browser prints — the ledger row, the org bill list, the
- * detail view. Written once here so a total shown next to a sort order the
- * server produced cannot disagree with it.
- *
- * Structural types carry just the fields a rule reads, so schema-derived
- * documents assign without adapters.
- */
-
 import {
   DEFAULT_TAX_RATE,
   billGrandTotal,

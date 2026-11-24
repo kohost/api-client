@@ -13,11 +13,6 @@ import {
   type Fixture,
 } from "./support/schemaFixtures";
 
-// Gates any change to how validators are built or shipped: the package's
-// validators must agree with AJV compiling the same schemas at runtime, the
-// way the package did before validators were precompiled, on verdict, the
-// defaults-filled document and the raw error list.
-
 const SCHEMA_DIR = path.join(import.meta.dirname, "../src/schemas");
 const FRAGMENTS = new Set(["index.ts", "costEntry.ts"]);
 const SEEDS = 12;
@@ -43,7 +38,6 @@ const schemas: Record<string, any>[] = await Promise.all(
 const registry = new Map(schemas.map((s) => [s.$id as string, s]));
 const entitySchemas = schemas.filter((s) => s.$id !== "definitions.json");
 
-// The keyword as the package defined it while validators compiled at runtime.
 function referenceLowerBoundTable(params: { key: string }, rows: unknown[]) {
   let previous: number | undefined;
   for (const row of rows) {

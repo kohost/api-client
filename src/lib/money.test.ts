@@ -46,17 +46,14 @@ describe("resolveMarkupTierTable", () => {
 });
 
 describe("derivePrice", () => {
-  // The golden vectors both sides must agree on. Any drift in the rounding rule
-  // (integer cents, round half up) fails here before it can ship a client that
-  // disagrees with the server's persisted price and the DNE gate.
   const vectors: Array<[amount: number, percent: number, price: number]> = [
     [520_000, 10, 572_000],
     [499, 0, 499],
-    [101, 10, 111], // 111.1 rounds down
-    [105, 10, 116], // 115.5 rounds up
-    [33, 10, 36], // 36.3 rounds down
-    [100, 12.5, 113], // 112.5 rounds up
-    [100, 12.4, 112], // 112.4 rounds down
+    [101, 10, 111],
+    [105, 10, 116],
+    [33, 10, 36],
+    [100, 12.5, 113],
+    [100, 12.4, 112],
     [0, 25, 0],
     [5000, 0, 5000],
   ];
@@ -114,7 +111,6 @@ describe("billTotal", () => {
 
 describe("billTaxAmount", () => {
   it("rounds to the nearest cent", () => {
-    // 10000 * 8.375% = 837.5 → 838
     expect(billTaxAmount(10000, DEFAULT_TAX_RATE)).toBe(838);
     expect(billTaxAmount(100, 8.375)).toBe(8);
   });

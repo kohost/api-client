@@ -1,12 +1,3 @@
-/**
- * The Service contract term rules the API and the app must apply identically:
- * the cross-org ledger counts what is ending soon on the server, and every row
- * the browser flags reads the same rule, so a count and the rows it counts
- * cannot disagree.
- *
- * Contract dates are UTC calendar days.
- */
-
 type DateLike = string | Date;
 
 export const ENDING_SOON_DAYS = 30;

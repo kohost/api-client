@@ -6,9 +6,6 @@ import { costSchema } from "./cost";
 import defs from "./definitions";
 import { mediaFileSchema } from "./mediaFile";
 
-// Mirrors the validation options the model generator compiles validators with
-// (scripts/utils/validators.js; its strict flags only add compile-time checks), so these assertions exercise the same
-// rules a `Cost` model runs in `Entity`.
 function compileCostValidator() {
   const ajv = new Ajv({
     allErrors: true,
@@ -90,8 +87,6 @@ describe("cost document", () => {
     expect(validate(comped)).toBe(true);
   });
 
-  // Voiding withdraws a cost from the ticket that carries it. Nothing carries
-  // this one, so the action has no meaning here.
   it("rejects a voided billing review entry", () => {
     const validate = compileCostValidator();
     const voided = {
@@ -129,8 +124,6 @@ describe("cost document", () => {
     expect(validate(reviewed)).toBe(true);
   });
 
-  // Living on a ticket is what says a cost came from one; a stored entry that
-  // claimed both would be two answers to the same question.
   it("rejects the ticket-only fields", () => {
     const validate = compileCostValidator();
     expect(validate({ ...cost, workItemId: "wrk_1" })).toBe(false);

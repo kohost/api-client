@@ -6,11 +6,6 @@ import defs from "./definitions";
 import { mediaFileSchema } from "./mediaFile";
 import { ticketSchema } from "./ticket";
 
-// Mirrors the validation options the model generator compiles validators with
-// (scripts/utils/validators.js; its strict flags only add compile-time checks), so these assertions exercise the same
-// rules a `Ticket` model runs in `Entity`. Each validator targets a single
-// array element via a JSON-pointer $ref into the registered ticket schema, so
-// entry shapes can be checked without assembling a whole valid ticket.
 function compileEntryValidator(pointer: string) {
   const ajv = new Ajv({
     allErrors: true,
@@ -74,9 +69,6 @@ describe("ticket cost entry wire shapes", () => {
     expect(validate(withoutPrice)).toBe(false);
   });
 
-  // A biller may charge under what the vendor billed as a deliberate comp,
-  // and the percent behind that price is negative. A floor of zero here would
-  // force the entry to claim a markup it never had.
   it("accepts a below-cost price and the negative markup behind it", () => {
     const validate = compileCostEntryValidator();
     const comped = {

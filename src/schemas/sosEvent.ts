@@ -1,8 +1,6 @@
 import defs, { ISODateString } from "./definitions";
 import type { FromSchema } from "json-schema-to-ts";
 
-// Sub-node consts must not be exported: the model generator treats the first
-// export ending in "Schema" as the entity schema.
 const sosActorNode = {
   type: ["object", "null"],
   additionalProperties: false,
@@ -16,10 +14,6 @@ const sosActorNode = {
   },
 } as const;
 
-// Live outcome rollup for one channel. Buckets map the raw vendor statuses:
-// `sent` = accepted/in-flight but not yet terminal, `delivered` = terminal
-// success (delivered/read/opened/clicked), `failed` = terminal failure
-// (failed/undelivered/bounced/blocked). See deliveryOutcomeForStatus.
 const deliveryOutcomeNode = {
   type: "object",
   additionalProperties: false,
@@ -41,9 +35,6 @@ const audienceDeliveryNode = {
   },
 } as const;
 
-// A timeline entry is a discriminated union on `type`, so `timeline.items` is
-// their `oneOf`. The branches are disjoint via the `type` enum plus
-// `additionalProperties: false`, so an entry validates against exactly one.
 const broadcastEntryNode = {
   type: "object",
   additionalProperties: false,
@@ -322,8 +313,6 @@ export type SOSEventSchema = FromSchema<
   typeof sosEventSchema,
   {
     references: [typeof defs];
-    // `notes` carries `default: []` but is not required; keep it optional in
-    // the type so pre-notes documents and writers that omit it still fit.
     keepDefaultedPropertiesOptional: true;
     deserialize: [
       {

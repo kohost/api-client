@@ -1,8 +1,3 @@
-// Deterministic documents derived from the schemas themselves, so every schema
-// and every keyword it uses gets exercised without hand-writing fixtures for
-// each of them. Documents need not be valid: a validator must agree with the
-// reference on rejections and their error lists too.
-
 type Schema = Record<string, any> | boolean;
 type Registry = Map<string, Record<string, any>>;
 
@@ -30,8 +25,6 @@ const FORMAT_SAMPLES: Record<string, string> = {
   uri: "https://example.com/a",
 };
 
-// Values swapped in at every path: wrong types, edge numbers, malformed
-// formats, and shapes that hit discriminator and additionalProperties paths.
 export const MUTATION_VALUES: unknown[] = [
   null,
   0,
@@ -173,7 +166,6 @@ export function sample(
       )) {
         const isRequired = required.includes(key);
         const hasDefault = typeof prop === "object" && "default" in prop;
-        // Odd seeds leave optional properties out, so defaults get filled in.
         if (!isRequired && (seed % 2 === 1 || (hasDefault && seed % 4 === 3))) {
           continue;
         }
@@ -262,9 +254,6 @@ export interface Fixture {
   data: unknown;
 }
 
-// Every path of the base document is removed, swapped for each mutation
-// value, and (for objects) given an unknown key. `stride` thins large
-// documents deterministically so the run stays fast.
 export function mutations(
   base: unknown,
   label: string,

@@ -25,8 +25,6 @@ export const organizationSchema = {
     name: {
       type: "string",
     },
-    // Widening this enum requires a minor-units exponent table first:
-    // parseMoneyToCents and centsToInput both assume 2 decimal places.
     currency: {
       type: "string",
       enum: ["USD"],

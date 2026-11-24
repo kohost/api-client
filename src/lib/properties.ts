@@ -1,9 +1,3 @@
-/**
- * The Archived Property rules the API and the app must apply identically
- * (ADR 0048): the platform never chooses an Archived Property on anyone's
- * behalf, and the app never offers one, so both read "archived" the same way.
- */
-
 import type { PropertySchema } from "../schemas/property.js";
 
 export type ArchivableProperty = Pick<PropertySchema, "archivedAt">;

@@ -1,11 +1,3 @@
-/**
- * The money rules the API and the app must apply identically, so a price shown
- * in the browser can never disagree with the price the server persists or the
- * approval gate compares to the DNE. Before this module each rule was written
- * once per side, and the duplication had already shipped a divergence between
- * persisted copy and the live UI.
- */
-
 import type { MarkupTier } from "../schemas/organization.js";
 
 /**

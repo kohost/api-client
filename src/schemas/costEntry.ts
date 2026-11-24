@@ -1,14 +1,8 @@
-// The cost-entry core: the money shape and reconciliation lifecycle every
-// OneBill cost carries, whether a Ticket embeds it or it stands alone in the
-// costs collection. Both hosts spread these consts into their own `properties`
-// and `required` rather than `$ref`-ing this file: draft-07 resolves `allOf`
-// against `additionalProperties: false` per subschema, so a composed entry
-// would reject every field the other half declared, and `FromSchema` derives
+// Hosts spread these consts into their own `properties` and `required` rather
+// than `$ref`-ing this file: draft-07 resolves `allOf` against
+// `additionalProperties: false` per subschema, so a composed entry would
+// reject every field the other half declared, and `FromSchema` derives
 // nothing useful from a reference it cannot inline.
-//
-// Nothing here is exported with a name ending in "Schema" and the model
-// generator skips this file by name (`scripts/generate-source-models.js`):
-// these are fragments, not an entity.
 
 const moneyProperties = {
   amount: {

@@ -7,19 +7,6 @@ import {
 } from "fs";
 import { join } from "path";
 
-/**
- * @typedef {Object} ExportInfo
- * @property {string} path - Relative path to the file (with extension)
- * @property {string} name - File name without extension
- * @property {string[]} namedExports - Array of named export identifiers
- * @property {boolean} hasDefaultExport - Whether file has a default export
- */
-
-/**
- * Extracts export information from file content
- * @param {string} content - File content to analyze
- * @returns {{ named: string[], hasDefault: boolean }} Export information
- */
 function findExports(content) {
   const namedExportRegex =
     /export\s+(?:const|let|var|function|class)\s+([^=\s{]+)/g;
@@ -31,11 +18,6 @@ function findExports(content) {
   return { named: namedExports, hasDefault: hasDefaultExport };
 }
 
-/**
- * Generates barrel files (index.js) for specified directories
- * @param {string[]} directories - Array of directory paths to process
- * @throws {Error} If directory creation or file writing fails
- */
 function generateBarrelFiles(directories) {
   directories.forEach((dir) => {
     if (!existsSync(dir)) {
@@ -45,11 +27,9 @@ function generateBarrelFiles(directories) {
 
     const isSchemaDir = dir.endsWith("/schemas") || dir === "./src/schemas";
 
-    /** @type {ExportInfo[]} */
     const exports = readdirSync(dir, { withFileTypes: true })
       .filter((dirent) => dirent.isFile() && /\.m?js$/.test(dirent.name))
       .filter((dirent) => !dirent.name.startsWith("index."))
-      // Exclude definitions.js from schemas barrel (it gets inlined during build)
       .filter((dirent) => !(isSchemaDir && dirent.name === "definitions.js"))
       .map((file) => {
         const filePath = join(dir, file.name);

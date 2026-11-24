@@ -32,7 +32,6 @@ describe("resolveKfcStatsWindowBounds", () => {
   });
 
   it("does not drift the fallback across a spring DST boundary", () => {
-    // 2026 PST→PDT is Mar 8; the 29-day shback lands on Feb 8 regardless.
     expect(resolveKfcStatsWindowBounds({ to: "2026-03-09" }, TODAY)).toEqual({
       from: "2026-02-08",
       to: "2026-03-09",

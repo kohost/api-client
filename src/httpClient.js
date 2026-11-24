@@ -1,7 +1,13 @@
+/** @param {Response} response */
+function readJsonBody(response) {
+  return response.json().catch((error) => {
+    if (response.ok) throw error;
+  });
+}
+
 /**
  * statusText is always empty over HTTP/2, so the message falls back to the
- * status; `status`/`statusCode` let callers branch on it as they do for
- * structured API errors.
+ * status.
  * @param {Response} response
  */
 function createStatusError(response) {
@@ -150,9 +156,7 @@ export class KohostHTTPClient {
       false;
 
     const responseData = isJsonResponse
-      ? await response.json().catch((error) => {
-        if (response.ok) throw error;
-      })
+      ? await readJsonBody(response)
       : response.body;
 
     if (!response.ok) {
@@ -214,10 +218,8 @@ export class KohostHTTPClient {
     const url = new URL(apiPath, this.baseUrl);
     const method = config.method?.toUpperCase() || "GET";
 
-    // Add parameters to URL if they exist
     if (config.params && typeof config.params === "object") {
       Object.entries(config.params).forEach(([key, value]) => {
-        // Handle array values
         if (Array.isArray(value)) {
           value.forEach((item) => {
             if (typeof item === "object" && item !== null) {
@@ -228,13 +230,9 @@ export class KohostHTTPClient {
               url.searchParams.append(`${key}[]`, item);
             }
           });
-        }
-        // Handle null/undefined
-        else if (value === null || value === undefined) {
+        } else if (value === null || value === undefined) {
           url.searchParams.append(key, "");
-        }
-        // Handle nested objects
-        else if (typeof value === "object") {
+        } else if (typeof value === "object") {
           Object.entries(value).forEach(([nestedKey, nestedValue]) => {
             if (Array.isArray(nestedValue)) {
               nestedValue.forEach((item) => {
@@ -244,16 +242,13 @@ export class KohostHTTPClient {
               url.searchParams.append(`${key}[${nestedKey}]`, nestedValue);
             }
           });
-        }
-        // Handle primitive values
-        else {
+        } else {
           url.searchParams.append(key, value);
         }
       });
     }
 
     const headers = new Headers(this.headers);
-    // Add any additional headers
     if (config.headers) {
       Object.keys(config.headers).forEach((key) => {
         headers.set(key, config.headers[key]);

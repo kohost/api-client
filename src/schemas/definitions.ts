@@ -114,13 +114,6 @@ const optedOutAtNode = {
     "When the person opted out of this channel; null while they are reachable.",
 } as const;
 
-/**
- * Per-channel opt-out state for a person reached over external messaging.
- * Written by inbound STOP/START and vendor suppression events; read before
- * every external send. A channel is opted out exactly when `optedOutAt` holds
- * a date. Lives on SystemUser today; the same
- * node could later sit in a User's per-Organization preferences entry.
- */
 const consentNode = {
   type: "object",
   additionalProperties: false,

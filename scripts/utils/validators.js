@@ -3,16 +3,12 @@ import addFormats from "ajv-formats";
 import standaloneCode from "ajv/dist/standalone/index.js";
 import { addLowerBoundTableKeyword } from "../../src/lib/lowerBoundTable.ts";
 
-// Options that shape the emitted code. Strict options only add compile-time
-// checks; the lint pass below turns them on.
 const EMIT_OPTIONS = {
   allErrors: true,
   useDefaults: true,
   discriminator: true,
   allowUnionTypes: true,
   allowMatchingProperties: true,
-  // Rejects NaN and Infinity for `number`, which validate today: a change in
-  // what documents are accepted, not a schema-authoring check.
   strictNumbers: false,
   // `required` in `if`/`then` and `oneOf` branches names properties the parent
   // declares; that's the pattern, not a mistake.
@@ -32,9 +28,8 @@ const LINT_OPTIONS = {
   strictSchema: true,
 };
 
-// The CommonJS references standalone emits, each rewritten to an import from
-// ./runtime.js. Formats become annotated calls: a bare property read is a side
-// effect to a bundler, which would keep it from every unused validator.
+// Formats become annotated calls: a bare property read is a side effect to a
+// bundler, which would keep it from every unused validator.
 const RUNTIME_REFERENCES = [
   {
     pattern: /require\("ajv\/dist\/runtime\/equal"\)\.default/g,
@@ -62,10 +57,6 @@ function createAjv(schemas, options) {
   return ajv;
 }
 
-/**
- * Compiles every schema under strict mode, so typo'd keywords and impossible
- * constraints fail generation instead of being ignored.
- */
 export function lintSchemas(schemas) {
   const ajv = createAjv(schemas, LINT_OPTIONS);
   const failures = [];
@@ -81,10 +72,6 @@ export function lintSchemas(schemas) {
   }
 }
 
-/**
- * One ESM module per schema, from its own AJV instance, so a bundle carries
- * only the validators it imports. Referenced schemas are inlined per module.
- */
 export function generateValidatorModule(schemas, schema, banner) {
   const ajv = createAjv(schemas, {
     ...EMIT_OPTIONS,
