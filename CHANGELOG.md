@@ -1,5 +1,11 @@
 # @kohost/api-client
 
+## 7.44.0
+
+### Minor Changes
+
+- [#1681](https://github.com/kohost/kohost/pull/1681) [`4df7438`](https://github.com/kohost/kohost/commit/4df7438c0f567d577ac0de868a4e4cfcc5247a0e) Thanks [@itrogers](https://github.com/itrogers)! - Finish retiring Cloudflare Images: `uploadUrl` and `uploadUrlExpires` leave the MediaFile schema, migration 40 unsets them on stored `mediaFiles` and drops the `uploadUrlExpires` index, `cloudflare-images` leaves the driver enum, and the app's report-only CSP drops `images.kohost.io`, `imagedelivery.net` and `cdn.kohost.app`.
+
 ## 7.43.1
 
 ### Patch Changes
