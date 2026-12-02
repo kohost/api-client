@@ -1,5 +1,11 @@
 # @kohost/api-client
 
+## 7.43.1
+
+### Patch Changes
+
+- [#1540](https://github.com/kohost/kohost/pull/1540) [`c7a2a24`](https://github.com/kohost/kohost/commit/c7a2a24adbedc5abe7259ed20026a3eec2d4cf8a) Thanks [@itrogers](https://github.com/itrogers)! - Serve legacy Cloudflare Images from R2 at `/files/public/_legacy/{imageId}/image`: hardcoded and default image URLs point at the R2 copies, `_legacy` is a reserved org id, the `imagedelivery.net`/`images.kohost.io` URL rewrite and service-worker cache are removed, and `apps/api/scripts/migrate-legacy-image-urls.ts` rewrites stored delivery URLs out of band (run by hand after deploy). The CSP keeps both old hosts until that has run.
+
 ## 7.43.0
 
 ### Minor Changes
