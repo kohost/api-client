@@ -302,7 +302,6 @@ const defs = {
         "vizio",
         "wisenet",
         "zkteco",
-        "cloudflare-images",
         "cloudflare-stream",
         "insperia-privacy",
       ],

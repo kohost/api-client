@@ -85,13 +85,6 @@ export const mediaFileSchema = {
       minimum: 0,
       description: "Size in bytes",
     },
-    uploadUrl: {
-      type: "string",
-      format: "uri",
-    },
-    uploadUrlExpires: {
-      $ref: "definitions.json#/definitions/date",
-    },
     createdBy: {
       type: "string",
     },
