@@ -1040,6 +1040,15 @@
     }
   ],
   [
+    "RegenerateOrganizationWebhookToken",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/organizations/:id/webhook-token"
+      }
+    }
+  ],
+  [
     "UpdateOrganizationTaxExempt",
     {
       "http": {
