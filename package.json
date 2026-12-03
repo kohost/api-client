@@ -112,13 +112,13 @@
     "@eslint/js": "^10.0.1",
     "@types/debug": "^4.1.13",
     "@types/events": "^3.0.3",
-    "@types/node": "^24.19.2",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "globals": "^17.14.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.9.10",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
     "tsdown": "^0.23.7",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
@@ -130,7 +130,7 @@
     "json-schema-to-ts": "^3.1.1"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^4.68.0"
+    "@rollup/rollup-linux-x64-gnu": "^4.69.0"
   },
   "lint-staged": {
     "*.js": "eslint --cache --fix",
