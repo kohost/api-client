@@ -77,7 +77,7 @@ export class KohostHTTPClient {
 
   /**
    *
-   * @param {"LoginRequired" | "PhoneVerificationRequired"} event
+   * @param {"LoginRequired"} event
    * @param {Function} callback
    */
   on(event, callback) {
@@ -167,11 +167,6 @@ export class KohostHTTPClient {
 
       const expectedError = status >= 400 && status < 500;
 
-      if (expectedError && errorMessage === "Phone Verification is required") {
-        this.#onPhoneVerificationRequired();
-        return Promise.reject(error);
-      }
-
       if (expectedError && errorMessage === "Login Required") {
         this.#onLoginRequired();
         return Promise.reject(error);
@@ -195,10 +190,6 @@ export class KohostHTTPClient {
 
   #onLoginRequired() {
     this.emit("LoginRequired");
-  }
-
-  #onPhoneVerificationRequired() {
-    this.emit("PhoneVerificationRequired");
   }
 
   /**
