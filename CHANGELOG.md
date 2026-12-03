@@ -1,5 +1,17 @@
 # @kohost/api-client
 
+## 7.45.0
+
+### Minor Changes
+
+- [#1675](https://github.com/kohost/kohost/pull/1675) [`8705b28`](https://github.com/kohost/kohost/commit/8705b2885007576f1f9b37c068517de7a9171d18) Thanks [@itrogers](https://github.com/itrogers)! - Security 2026-11 ([#1641](https://github.com/kohost/kohost/issues/1641)): only named Approvers decide costs over the do-not-exceed amount and never the requester, resolved from the Ticket's Property; `GET /tickets` refuses filter keys outside its allowlist; Issue routing is hidden from non-Administrators on every read and filter, and an Administrator at some Properties sees and manages only their own Properties' routing (delete and merge need a whole-Organization Administrator); `POST /issues` only creates; the timesheet routes are removed (stored data kept) and `@kohost/api-client` drops its TimeSheet commands; Bills, Service contracts and billing details go only to whole-Organization Administrators, flagged to the app as `callerCoversWholeOrganization`.
+
+- [#1677](https://github.com/kohost/kohost/pull/1677) [`219cd82`](https://github.com/kohost/kohost/commit/219cd822bef19ee554a8d117f9b3dea0fdebb853) Thanks [@itrogers](https://github.com/itrogers)! - Security 2026-11 ([#1648](https://github.com/kohost/kohost/issues/1648)): Automation reads return `webhookUrl` only to callers who are Administrator at that Automation's Property; `POST /organizations/:id/webhook-token` lets a whole-Organization Administrator or SuperAdmin regenerate the Organization's Automation webhook token (new `RegenerateOrganizationWebhookToken` operation in `@kohost/api-client`), with the Webhook card gaining a confirmed "Regenerate URL" action; the anonymous `GET /organizations/mine` returns only `id`, `type`, `name` and `appManifest`, and the login page caches it apart from the signed-in Organization; API Sentry events no longer carry request bodies or the master-code and webhook-token headers (traces drop those headers too), nor the data/headers/query contexts or driver commands; phone magic-link sign-in refuses untrusted `callbackURL` origins and never builds a link on one; post-login redirects and the magic-link interstitial follow exact Kohost origins only.
+
+### Patch Changes
+
+- [#1674](https://github.com/kohost/kohost/pull/1674) [`f484461`](https://github.com/kohost/kohost/commit/f484461f087e7877aae0d6a19eaa928a445cbe0d) Thanks [@itrogers](https://github.com/itrogers)! - Security 2026-11, user management ceilings ([#1614](https://github.com/kohost/kohost/issues/1614)): refuse user edits, Organization-wide deletes and forced sign-outs that reach above the caller's role or outside their Properties; disconnect a session's sockets when it ends or expires; bound header-less user reads to an Organization; restrict phone verification codes to the caller's own phone, replace outstanding codes and limit wrong attempts; refuse API keys, bound or user-wide, for platform-global SuperAdmins. App: read-only states for users above the viewer, sibling-Property Permissions kept on save, "Log out everywhere" on user detail, and a phone verification dialog replacing the missing `/verify-phone` page.
+
 ## 7.44.0
 
 ### Minor Changes
