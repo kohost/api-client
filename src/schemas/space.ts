@@ -179,6 +179,13 @@ export const spaceSchema = {
       },
       default: [],
     },
+    deviceIds: {
+      type: "array",
+      items: {
+        type: "string",
+      },
+      description: "Transient, cache-only ordered device id list used to assemble `devices` at read time. Never persisted on the space document and never returned by the API.",
+    },
     systemId: {
       $ref: "definitions.json#/definitions/systemId",
     },

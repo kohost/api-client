@@ -17,10 +17,6 @@ export { courtesySchema, type CourtesySchema } from "./courtesy.js";
 export { credentialSchema, type CredentialSchema } from "./credential.js";
 export { departmentSchema, type DepartmentSchema } from "./department.js";
 export { dimmerSchema, type DimmerSchema } from "./dimmer.js";
-export {
-  discoveredDeviceSchema,
-  type DiscoveredDeviceSchema,
-} from "./discoveredDevice.js";
 export { emailMessageSchema, type EmailMessageSchema } from "./emailMessage.js";
 export { energyReportSchema, type EnergyReportSchema } from "./energyReport.js";
 export {

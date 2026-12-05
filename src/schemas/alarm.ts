@@ -29,8 +29,18 @@ export const alarmSchema = {
       $ref: "definitions.json#/definitions/id",
     },
     propertyId: {
-      type: "string",
-      description: "ID of the property this entity belongs to. Optional — used as a per-document filter inside the org-scoped database.",
+      type: ["string", "null"],
+      description: "ID of the property this device belongs to, or null for an Organization-level Unassigned Device.",
+    },
+    spaceId: {
+      type: ["string", "null"],
+      description: "ID of the space this device is assigned to, or null for an Unassigned Device.",
+    },
+    createdAt: {
+      $ref: "definitions.json#/definitions/date",
+    },
+    updatedAt: {
+      $ref: "definitions.json#/definitions/date",
     },
     name: {
       type: "string",

@@ -525,20 +525,93 @@
     }
   ],
   [
-    "MoveDevice",
-    {
-      "http": {
-        "method": "POST",
-        "path": "/spaces/:spaceId/devices/:id/move"
-      }
-    }
-  ],
-  [
     "ReplaceDevice",
     {
       "http": {
         "method": "POST",
         "path": "/spaces/:spaceId/devices/:id/replace"
+      }
+    }
+  ],
+  [
+    "ListUnassignedDevices",
+    {
+      "http": {
+        "method": "GET",
+        "path": "/devices/unassigned"
+      }
+    }
+  ],
+  [
+    "CreateUnassignedDevice",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/devices/unassigned"
+      }
+    }
+  ],
+  [
+    "ListAutoAssignments",
+    {
+      "http": {
+        "method": "GET",
+        "path": "/devices/autoAssignments"
+      }
+    }
+  ],
+  [
+    "AutoAssignDevices",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/devices/autoAssign"
+      }
+    }
+  ],
+  [
+    "DescribeUnassignedDevice",
+    {
+      "http": {
+        "method": "GET",
+        "path": "/devices/unassigned/:id"
+      }
+    }
+  ],
+  [
+    "UpdateUnassignedDevice",
+    {
+      "http": {
+        "method": "PUT",
+        "path": "/devices/unassigned/:id"
+      }
+    }
+  ],
+  [
+    "DeleteUnassignedDevice",
+    {
+      "http": {
+        "method": "DELETE",
+        "path": "/devices/unassigned/:id"
+      }
+    }
+  ],
+  [
+    "AssignDevice",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/devices/:id/assign"
+      }
+    }
+  ],
+  [
+    "DeviceAssignedEffects",
+    {
+      "http": false,
+      "authCallback": null,
+      "events": {
+        "subscribesTo": ["DeviceAssigned"]
       }
     }
   ],
@@ -862,97 +935,6 @@
       "http": {
         "method": "POST",
         "path": "/tickets/:id/leave"
-      }
-    }
-  ],
-  [
-    "CreateDiscoveredDeviceAssociationMap",
-    {
-      "http": {
-        "method": "GET",
-        "path": "/discoveredDevices/associationMap"
-      }
-    }
-  ],
-  [
-    "AutoAssociateDiscoveredDevices",
-    {
-      "http": {
-        "method": "POST",
-        "path": "/discoveredDevices/autoAssociate"
-      }
-    }
-  ],
-  [
-    "CreateDiscoveredDevice",
-    {
-      "http": {
-        "method": "POST",
-        "path": "/discoveredDevices"
-      }
-    }
-  ],
-  [
-    "ListDiscoveredDevices",
-    {
-      "http": {
-        "method": "GET",
-        "path": "/discoveredDevices"
-      }
-    }
-  ],
-  [
-    "UpdateDiscoveredDevice",
-    {
-      "http": {
-        "method": "PUT",
-        "path": "/discoveredDevices/:id"
-      }
-    }
-  ],
-  [
-    "DeleteDiscoveredDevice",
-    {
-      "http": {
-        "method": "DELETE",
-        "path": "/discoveredDevices/:id"
-      }
-    }
-  ],
-  [
-    "DescribeDiscoveredDevice",
-    {
-      "http": {
-        "method": "GET",
-        "path": "/discoveredDevices/:id"
-      }
-    }
-  ],
-  [
-    "UpsertDiscoveredDevice",
-    {
-      "http": {
-        "method": "POST",
-        "path": "/discoveredDevices/upsert"
-      }
-    }
-  ],
-  [
-    "CreateDiscoveredDeviceAssociation",
-    {
-      "http": {
-        "method": "POST",
-        "path": "/discoveredDevices/:id/associate"
-      }
-    }
-  ],
-  [
-    "DeviceAssociatedEffects",
-    {
-      "http": false,
-      "authCallback": null,
-      "events": {
-        "subscribesTo": ["DeviceAssociated"]
       }
     }
   ],

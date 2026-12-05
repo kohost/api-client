@@ -27,9 +27,20 @@ export const thermostatSchema = {
       readOnly: true,
     },
     propertyId: {
-      type: "string",
+      type: ["string", "null"],
       description:
-        "ID of the property this entity belongs to. Optional — used as a per-document filter inside the org-scoped database.",
+        "ID of the property this device belongs to, or null for an Organization-level Unassigned Device.",
+    },
+    spaceId: {
+      type: ["string", "null"],
+      description:
+        "ID of the space this device is assigned to, or null for an Unassigned Device.",
+    },
+    createdAt: {
+      $ref: "definitions.json#/definitions/date",
+    },
+    updatedAt: {
+      $ref: "definitions.json#/definitions/date",
     },
     name: {
       $ref: "definitions.json#/definitions/name",
