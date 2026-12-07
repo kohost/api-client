@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { KohostHTTPClient } from "./httpClient.js";
+import { KohostHTTPClient } from "../src/httpClient.js";
 
 const makeClient = () =>
   new KohostHTTPClient({

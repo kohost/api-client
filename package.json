@@ -82,6 +82,8 @@
   "scripts": {
     "pretest": "npm run generate-models",
     "test": "vitest run --passWithNoTests",
+    "pretest:unit": "npm run generate-models",
+    "test:unit": "vitest run --passWithNoTests",
     "test:watch": "vitest --passWithNoTests",
     "lint": "eslint --cache --cache-location node_modules/.cache/eslint/",
     "lint:fix": "eslint --fix --cache --cache-location node_modules/.cache/eslint/ ./",

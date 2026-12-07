@@ -2,9 +2,9 @@ import { Ajv } from "ajv";
 import addFormats from "ajv-formats";
 import { describe, expect, it } from "vitest";
 
-import defs from "./definitions";
-import { mediaFileSchema } from "./mediaFile";
-import { ticketSchema } from "./ticket";
+import defs from "../../src/schemas/definitions";
+import { mediaFileSchema } from "../../src/schemas/mediaFile";
+import { ticketSchema } from "../../src/schemas/ticket";
 
 function compileEntryValidator(pointer: string) {
   const ajv = new Ajv({
@@ -143,14 +143,21 @@ describe("ticket work item wire shape", () => {
     ).toBe(true);
   });
 
-  it("requires a performer and a date", () => {
-    const validate = compileWorkItemValidator();
-    const { date, ...withoutDate } = workItem;
-    void date;
-    expect(validate(withoutDate)).toBe(false);
+  it("requires a performer", () => {
     const { performer, ...withoutPerformer } = workItem;
     void performer;
-    expect(validate(withoutPerformer)).toBe(false);
+    expect(compileWorkItemValidator()(withoutPerformer)).toBe(false);
+  });
+
+  it("accepts Pending work, which carries a Blocked-until date and no date", () => {
+    const validate = compileWorkItemValidator();
+    const { date, time, ...undated } = workItem;
+    void date;
+    void time;
+    expect(validate({ ...undated, blockedUntil: "2026-08-05" })).toBe(true);
+    expect(
+      validate({ ...undated, date: null, blockedUntil: "2026-08-05" }),
+    ).toBe(true);
   });
 
   it("rejects a date that is not wall-clock YYYY-MM-DD", () => {

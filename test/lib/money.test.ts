@@ -11,7 +11,7 @@ import {
   markupPercentFromPrice,
   resolveMarkupTierTable,
   signedMarkupPercent,
-} from "./money.js";
+} from "../../src/lib/money.js";
 
 describe("resolveMarkupTierTable", () => {
   it("defaults an unconfigured organization to 15% dropping to 10% at $3,000", () => {

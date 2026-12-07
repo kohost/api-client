@@ -5,7 +5,7 @@ import {
   daysUntilEnd,
   isEndingSoon,
   isExpired,
-} from "./serviceContracts.js";
+} from "../../src/lib/serviceContracts.js";
 
 const TODAY = new Date("2026-09-19T15:00:00.000Z");
 

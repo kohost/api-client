@@ -2,9 +2,9 @@ import { Ajv } from "ajv";
 import addFormats from "ajv-formats";
 import { describe, expect, it } from "vitest";
 
-import { costSchema } from "./cost";
-import defs from "./definitions";
-import { mediaFileSchema } from "./mediaFile";
+import { costSchema } from "../../src/schemas/cost";
+import defs from "../../src/schemas/definitions";
+import { mediaFileSchema } from "../../src/schemas/mediaFile";
 
 function compileCostValidator() {
   const ajv = new Ajv({

@@ -5,7 +5,7 @@ import {
   serializeRichTextBody,
   type RichTextBlockNode,
   type RichTextInlineNode,
-} from "./ticketRichText.js";
+} from "../../src/lib/ticketRichText.js";
 
 const text = (
   value: string,

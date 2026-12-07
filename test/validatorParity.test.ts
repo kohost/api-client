@@ -3,7 +3,7 @@ import addFormats from "ajv-formats";
 import fs from "node:fs";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import * as validators from "../.generated/validate";
 import {
@@ -12,6 +12,9 @@ import {
   WHOLE_DOCUMENT_VALUES,
   type Fixture,
 } from "./support/schemaFixtures";
+
+// Thousands of fixtures per schema: seconds on a 2-vCPU CI runner.
+vi.setConfig({ testTimeout: 30_000 });
 
 const SCHEMA_DIR = path.join(import.meta.dirname, "../src/schemas");
 const FRAGMENTS = new Set(["index.ts", "costEntry.ts"]);

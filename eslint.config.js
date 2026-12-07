@@ -4,7 +4,7 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["node_modules/", "tests/", "dist/", ".generated/"],
+    ignores: ["node_modules/", "dist/", ".generated/"],
   },
   js.configs.recommended,
   prettierConfig,

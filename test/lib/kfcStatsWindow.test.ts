@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { resolveKfcStatsWindowBounds } from "./kfcStatsWindow.js";
+import { resolveKfcStatsWindowBounds } from "../../src/lib/kfcStatsWindow.js";
 
 describe("resolveKfcStatsWindowBounds", () => {
   const TODAY = "2026-07-21";
