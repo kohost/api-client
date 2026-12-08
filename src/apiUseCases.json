@@ -1143,7 +1143,7 @@
         "method": "GET",
         "path": "/concierge/tickets"
       },
-      "description": "Cross-org KFC agent workspace ticket queue, scoped to where the caller is a Facilities Manager (superadmins may scope to another agent)."
+      "description": "Cross-org KFC agent workspace ticket queue, scoped to where the caller is a Facilities Manager (superadmins may scope to another agent). A `stage` filter reads the open and solved tickets that can carry Stages and ignores `status`, so its total matches the Stage count."
     }
   ],
   [

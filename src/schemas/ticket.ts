@@ -966,7 +966,7 @@ export const ticketSchema = {
     stages: {
       type: "array",
       description:
-        "The Stages the ticket carries, in the fixed chip order. Derived at read time from the ticket's own facts, never stored and never set by clients, and absent for every viewer outside Kohost's facilities staff. A ticket may carry several at once; `closed` and `pending` tickets carry none.",
+        "The Stages the ticket carries, in the fixed chip order. Derived at read time from the ticket's own facts, never stored and never set by clients, and absent for every viewer outside Kohost's facilities staff. An `open` ticket carries only work Stages and may carry several at once; a `solved` ticket carries at most `unreconciled`, while any of its approved costs is unreconciled (a cost awaiting or denied approval, or missing only its billing category, does not hold it); `closed` and `pending` tickets carry none.",
       items: {
         type: "string",
         enum: [
@@ -975,9 +975,34 @@ export const ticketSchema = {
           "awaitingVendorPricing",
           "awaitingScheduling",
           "vendorScheduled",
-          "confirmCosts",
           "resolveReady",
+          "unreconciled",
         ],
+      },
+    },
+    unreconciled: {
+      type: "array",
+      description:
+        "What holds a `solved` ticket at the `unreconciled` Stage: one entry per unreconciled cost, naming its blocker. Derived at read time, never stored and never set by clients, and present only where `stages` is.",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["reason", "costId", "workItemId"],
+        properties: {
+          reason: {
+            type: "string",
+            enum: [
+              "awaitingPricing",
+              "awaitingInvoice",
+              "approvalDenied",
+              "approvalPending",
+              "actual",
+              "category",
+            ],
+          },
+          costId: { type: ["string", "null"] },
+          workItemId: { type: ["string", "null"] },
+        },
       },
     },
     approvalState: {
@@ -1109,6 +1134,11 @@ export type TicketWorkItem = NonNullable<TicketSchemaBase["work"]>[number];
 
 /** One derived Stage a ticket may carry. The API's `resolveStages` owns the rules. */
 export type TicketStage = NonNullable<TicketSchemaBase["stages"]>[number];
+
+/** One cost or Work item holding a solved ticket at the `unreconciled` Stage. */
+export type TicketUnreconciledItem = NonNullable<
+  TicketSchemaBase["unreconciled"]
+>[number];
 
 /** One append-only billing review entry on a stored cost entry. */
 export type TicketCostBillingReviewEntry = NonNullable<
