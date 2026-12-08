@@ -1,5 +1,11 @@
 # @kohost/api-client
 
+## 7.47.0
+
+### Minor Changes
+
+- [#1699](https://github.com/kohost/kohost/pull/1699) [`8954e28`](https://github.com/kohost/kohost/commit/8954e283078f46692b1bcd8f2d7476adc9ddab7a) Thanks [@itrogers](https://github.com/itrogers)! - Extend Facilities Concierge Ticket Stages past resolution with the Confirm Vendor Costs Stage (`unreconciled`): a solved Ticket carries it while any of its approved costs is unreconciled; a cost awaiting or denied approval, a cost missing only its billing category, or a verified completed Work item with no cost entry, does not hold it. Tickets carrying `stages` also carry `unreconciled`, one entry per unreconciled cost with its blocker, and the queue shows one Confirm Vendor Costs chip per cost naming the vendor and what's missing. On a resolved Ticket, facilities staff get a prompt in the footer, in place of the chip, to confirm each approved cost still missing its vendor actual, opening the cost edit set to Actual. Solved Tickets carry no work Stages; Stage counts and Stage buckets read open and solved Tickets whatever `status` the query names; the Stage view marks resolution with a Resolved checkpoint. The pre-resolution Work Complete – Confirm Vendor Costs Stage is removed: the ticket `stages` enum drops `confirmCosts`, Ready to Resolve holds once every Work item is verified completed and the Ticket carries no other work Stage, whether or not vendor costs are recorded, and Awaiting Vendor Pricing holds for every live Pending cost. The app drops a stale `confirmCosts` bucket from URLs and saved queue views, and Show stages reads open and solved Tickets whatever the status filter names, while the Tickets headline counts open Tickets only.
+
 ## 7.46.0
 
 ### Minor Changes
