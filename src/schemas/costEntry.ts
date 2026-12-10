@@ -173,6 +173,17 @@ export const costEntryProperties = {
     default: "USD",
     description: "ISO 4217 currency code of the entry's amounts.",
   },
+  state: {
+    type: "string",
+    enum: ["draft", "recorded"],
+    description:
+      "Whether the entry is a Draft cost or a recorded one. A Draft cost is " +
+      "Kohost's working note of what a Vendor charged: it counts toward " +
+      "nothing, tells no one, and is dropped whole from every redacted " +
+      "projection. Every draft is written saying so: an entry with no state " +
+      "is a recorded cost from before entries carried one, and is read as " +
+      "recorded. Only a ticket cost entry can be a draft.",
+  },
   price: money(
     "The authoritative customer price — what the org is charged, what the " +
       "approval gate totals, and what a bill line bills. Seeded at recording " +

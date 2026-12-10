@@ -129,7 +129,8 @@ const fullCostEntrySchema = {
         "from the estimate and the markup, and from then on independent of " +
         "all three: editing `estimate`, `actual`, or `markup` never moves it. " +
         "Only an explicit price write does. Null while the entry is a Pending " +
-        "cost, which prices nothing.",
+        "cost, which prices nothing, and while it is a Draft cost, which has " +
+        "no customer price until it is recorded.",
     ),
     estimate: nullableMoney(
       "The vendor cost estimate phase of the entry. Null while the entry is " +
@@ -151,6 +152,21 @@ const fullCostEntrySchema = {
         "The ID of the user who recorded the entry. Null when the write was " +
         "not user-attributable. Stands in for `price.recordedBy` as the " +
         "entry's author while it is a Pending cost.",
+    },
+    draftedAt: {
+      $ref: "definitions.json#/definitions/date",
+      description:
+        "When the entry was drafted. Set once on a Draft cost and kept for " +
+        "good: recording moves `createdAt` to the moment it was recorded, " +
+        "and this keeps when the draft began. Absent on an entry that was " +
+        "recorded outright.",
+    },
+    draftedBy: {
+      type: ["string", "null"],
+      description:
+        "The ID of the user who drafted the entry, kept for good like " +
+        "`draftedAt`. Null when the write was not user-attributable; absent " +
+        "on an entry that was recorded outright.",
     },
     expectedOn: {
       type: ["string", "null"],

@@ -46,6 +46,16 @@ describe("cost document", () => {
     expect(compileCostValidator()(cost)).toBe(true);
   });
 
+  it("is only ever recorded, and is never given a state it did not carry", () => {
+    const validate = compileCostValidator();
+    expect(validate({ ...cost, state: "recorded" })).toBe(true);
+    expect(validate({ ...cost, state: "draft" })).toBe(false);
+
+    const doc: Record<string, unknown> = { ...cost };
+    expect(validate(doc)).toBe(true);
+    expect("state" in doc).toBe(false);
+  });
+
   it("stamps the source when the write leaves it out", () => {
     const validate = compileCostValidator();
     const { source, ...withoutSource } = cost;

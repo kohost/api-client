@@ -2319,6 +2319,15 @@
     }
   ],
   [
+    "DraftCostEntry",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/tickets/:id/costs/draft"
+      }
+    }
+  ],
+  [
     "EditCostEntry",
     {
       "http": {
@@ -2360,6 +2369,24 @@
       "http": {
         "method": "POST",
         "path": "/tickets/:id/costs/:costId/void"
+      }
+    }
+  ],
+  [
+    "RecordDraftCost",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/tickets/:id/costs/:costId/record"
+      }
+    }
+  ],
+  [
+    "DiscardDraftCost",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/tickets/:id/costs/:costId/discard"
       }
     }
   ],

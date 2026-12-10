@@ -19,6 +19,13 @@ export const costSchema = {
   additionalProperties: false,
   properties: {
     ...costEntryProperties,
+    state: {
+      type: "string",
+      enum: ["recorded"],
+      description:
+        "Always `recorded`: an ad hoc or Contract cost is never a Draft " +
+        "cost. Carried so every cost states it explicitly.",
+    },
     type: {
       type: "string",
       enum: ["cost"],

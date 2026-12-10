@@ -62,6 +62,36 @@ describe("ticket cost entry wire shapes", () => {
     expect(validate(redactedCostEntry)).toBe(true);
   });
 
+  it("accepts a Draft cost: the vendor's side, no customer price, who drafted it", () => {
+    const validate = compileCostEntryValidator();
+    const drafted = {
+      ...fullCostEntry,
+      state: "draft",
+      price: null,
+      draftedAt: "2026-07-21T00:00:00.000Z",
+      draftedBy: "usr_1",
+    };
+    expect(validate(drafted)).toBe(true);
+    expect(validate({ ...fullCostEntry, state: "recorded" })).toBe(true);
+  });
+
+  it("rejects a state that is neither draft nor recorded", () => {
+    const validate = compileCostEntryValidator();
+    expect(validate({ ...fullCostEntry, state: "proposed" })).toBe(false);
+  });
+
+  it("never fills in a state: an entry without one stays without", () => {
+    const validate = compileCostEntryValidator();
+    const entry: Record<string, unknown> = { ...fullCostEntry };
+    expect(validate(entry)).toBe(true);
+    expect("state" in entry).toBe(false);
+  });
+
+  it("has no state on the redacted shape", () => {
+    const validate = compileCostEntryValidator();
+    expect(validate({ ...redactedCostEntry, state: "draft" })).toBe(false);
+  });
+
   it("rejects a full shape missing the stored price", () => {
     const validate = compileCostEntryValidator();
     const { price, ...withoutPrice } = fullCostEntry;
