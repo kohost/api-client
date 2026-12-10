@@ -1,5 +1,15 @@
 # @kohost/api-client
 
+## 7.48.0
+
+### Minor Changes
+
+- [#1739](https://github.com/kohost/kohost/pull/1739) [`4d11bdd`](https://github.com/kohost/kohost/commit/4d11bdd4ba052e90706912a5c55e707c0a209fa5) Thanks [@itrogers](https://github.com/itrogers)! - Draft costs, and the kfc-billing Investigation ([#1729](https://github.com/kohost/kohost/issues/1729)).
+
+  A cost entry on a Ticket carries `state: "draft" | "recorded"`. A Draft cost holds the vendor's side with no customer price; it is dropped wherever the cost split is stripped and from the live broadcast, and excluded wherever a voided cost is excluded from money (do-not-exceed sum, approval state, the Pool, Bills, totals, stats). `DraftCostEntry` and `DiscardDraftCost` admit the Billing staff function and cost writers who are shown the cost split; `RecordDraftCost` admits those cost writers only and runs the same path as `RecordCostEntry` (ADR-0029, amending ADR-0024). A Ticket holding a Draft cost does not close. Migration `45_COST_STATE_RECORDED` marks every existing Ticket, Ad hoc and Contract cost recorded. The Cost ledger gains the `draftCost` stage, left out of its summary totals; the cost form saves a draft and records one; a draft's row in the cost panel opens that form, its card in the conversation records or discards it, and Tickets holding one wear a draft cost badge. Draft costs are dropped before Ticket Stages are computed.
+
+  kfc-billing gains the Investigation: a bounded, read-only tool loop (Cost ledger search, Ticket read and search, the vendor's other invoices) through the `kfc-billing` AI Gateway, with no authority (`apps/kfc-billing` ADR-0001). Each turn asks the provider to cache its prompt. It is off until `INVESTIGATION_MODEL_INTAKE` / `INVESTIGATION_MODEL_DAILY_CHECK` are set, and builds cards only when `INVESTIGATION_MODE=cards`. Every card now lists two options at most, the rest an `others` away, whether or not an Investigation ran, and a card's link to a cost or Ticket reads "Open in Kohost"; a Property named exactly as its Organization is said once. With it on: an option the Investigation found carries a checked "why" sentence, sibling invoices add to or replace a cost's actual, the Daily check investigates Waiting items, and a card can draft a cost on a cited Ticket and follow it until it is recorded or discarded. kfc-billing never records a cost. The Offline evaluation scores matching with and without the Investigation per model, with cost and latency per run and a hand-labelled hard-case set. The replies queue now runs one message at a time. An invoice with no file (in the email's body) is attached as its actual and invoice # alone instead of being refused; a card's options sit under "Options", each titled "Match:" or "Draft:" and listing its vendor, cost, invoice and description as bullets. A card that offers a draft leaves out every cost of another vendor, and the Investigation and the Decision model are told another vendor's cost is never the invoice's.
+
 ## 7.47.0
 
 ### Minor Changes
