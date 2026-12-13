@@ -1,5 +1,11 @@
 # @kohost/api-client
 
+## 7.48.1
+
+### Patch Changes
+
+- [#1773](https://github.com/kohost/kohost/pull/1773) [`e34e6a8`](https://github.com/kohost/kohost/commit/e34e6a82078113a4a15232c5d71c4c36254d9cf7) Thanks [@itrogers](https://github.com/itrogers)! - Bump npm minor/patch dependencies and raise version ranges to the installed versions. better-auth and @better-auth/passkey to 1.7.30, Sentry to 11.27.0; vite and zod resolve to one copy each across the workspace.
+
 ## 7.48.0
 
 ### Minor Changes
