@@ -228,6 +228,7 @@ const defs = {
         "bacnet",
         "benq",
         "butler",
+        "bytello",
         "comelit",
         "cool-automation",
         "crestron",
