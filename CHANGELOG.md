@@ -1,5 +1,11 @@
 # @kohost/api-client
 
+## 7.49.0
+
+### Minor Changes
+
+- [`1326681`](https://github.com/kohost/kohost/commit/1326681a1f098caac2553295200a2db23a25979e) Thanks [@itrogers](https://github.com/itrogers)! - Add `bytello` to the driver enum (pulled from upstream api-client)
+
 ## 7.48.1
 
 ### Patch Changes
