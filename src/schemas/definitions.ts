@@ -277,6 +277,7 @@ const defs = {
         "paxton",
         "pdk",
         "pelican-wireless",
+        "pjlink",
         "power-shades",
         "rachio",
         "rebrandly",
