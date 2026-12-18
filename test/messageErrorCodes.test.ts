@@ -1,9 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  categoryForMessageErrorCode,
-  isMessageErrorCategory,
-  MESSAGE_ERROR_CATEGORIES,
-} from "../src/lib/messageErrorCodes.js";
+import { categoryForMessageErrorCode } from "../src/lib/messageErrorCodes.js";
 import { deliveryOutcomeForStatus } from "../src/lib/deliveryStatus.js";
 
 describe("categoryForMessageErrorCode", () => {

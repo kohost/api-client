@@ -85,8 +85,8 @@
     "pretest:unit": "npm run generate-models",
     "test:unit": "vitest run --passWithNoTests",
     "test:watch": "vitest --passWithNoTests",
-    "lint": "eslint --cache --cache-location node_modules/.cache/eslint/",
-    "lint:fix": "eslint --fix --cache --cache-location node_modules/.cache/eslint/ ./",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "prepare": "husky || true",
     "prebuild": "npm run generate-models",
     "build": "npm run build:js -- --silent && npm run build:types",
@@ -111,19 +111,16 @@
     "access": "public"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/debug": "^4.1.13",
     "@types/events": "^3.0.3",
     "@types/node": "^24.19.5",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "tsdown": "^0.23.10",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^4.1.12"
   },
   "dependencies": {
@@ -135,7 +132,7 @@
     "@rollup/rollup-linux-x64-gnu": "^4.70.2"
   },
   "lint-staged": {
-    "*.js": "eslint --cache --fix",
+    "*.{js,ts}": "oxlint --fix",
     "*.{js,css,md,json}": "prettier --write"
   }
 }
