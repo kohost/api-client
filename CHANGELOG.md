@@ -1,5 +1,11 @@
 # @kohost/api-client
 
+## 7.51.0
+
+### Minor Changes
+
+- [#1788](https://github.com/kohost/kohost/pull/1788) [`c2da785`](https://github.com/kohost/kohost/commit/c2da78537feb5846c73218b7bbe932639f91dc4c) Thanks [@itrogers](https://github.com/itrogers)! - Add "Recorded approval": Facilities staff on a Ticket, and Kohost SuperAdmins, can record the client's approval, given outside Kohost, against a pending approval with a required reason (`DecideApproval` `decision: "recordApproval"`). The approval record carries `recordedByStaff: true`, the conversation shows who recorded it, whose approval it was and why, and the approval-decided email, SMS and push say who recorded the approval.
+
 ## 7.50.0
 
 ### Minor Changes
