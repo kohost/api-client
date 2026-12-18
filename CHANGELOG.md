@@ -1,5 +1,11 @@
 # @kohost/api-client
 
+## 7.50.0
+
+### Minor Changes
+
+- [#1724](https://github.com/kohost/kohost/pull/1724) [`5a1463b`](https://github.com/kohost/kohost/commit/5a1463b04f4f5fd9b09c445d4741d2bcc4679ff9) Thanks [@itrogers](https://github.com/itrogers)! - Detect Offline and Intermittent Servers (ADR-0030). Every Server now has a required Installed Property (`installedPropertyId`), backfilled by migration `47_SERVER_INSTALLED_PROPERTY` from its pinned Property, or its Organization's only live Property; CreateServer and UpdateServer reject one from another Organization or an Archived one. A recurring `SweepOfflineServers` job marks a Server Offline once its last heartbeat is 15 minutes old, and Intermittent when it goes offline again within an hour of resuming, timing each from the last heartbeat. An Offline Server raises a Ticket on its Installed Property through the `serverOffline` System Issue, notes recovery on it, and solves it after 4 hours of steady reporting. Kohost support is emailed at `SERVER_ALERT_EMAIL` on each state change, except while a Server is Intermittent. Every window is configurable under `servers.*Minutes`. A Server's Maintenance Window (`maintenanceStart`, optional `maintenanceEnd`, set on the Server page; no end means until cleared) holds back the Ticket and support emails for an outage that begins while it is in effect; the outage is still recorded (`outageHeld`), and announced by the sweep if the Server is still offline once the window is over. Server Fleet shows the Installed Property and an Online, Offline or Intermittent Connectivity status with the outage count. CreateServer, UpdateServer and DeleteServer record Activity in the Server's Organization.
+
 ## 7.49.0
 
 ### Minor Changes
