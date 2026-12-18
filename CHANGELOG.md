@@ -1,5 +1,11 @@
 # @kohost/api-client
 
+## 7.52.0
+
+### Minor Changes
+
+- [`eca5e7a`](https://github.com/kohost/kohost/commit/eca5e7ad7b1a8f5b731cf7d5eaa0bb96104501f1) Thanks [@itrogers](https://github.com/itrogers)! - Add `pjlink` to the driver enum (pulled from upstream api-client)
+
 ## 7.51.0
 
 ### Minor Changes
