@@ -954,7 +954,8 @@ export const ticketSchema = {
           decidedBy: {
             type: ["string", "null"],
             default: null,
-            description: "The ID of the approver who decided the request.",
+            description:
+              "The ID of the approver who decided the request, or of the staff member who recorded the client's approval.",
           },
           decidedAt: {
             anyOf: [
@@ -968,7 +969,12 @@ export const ticketSchema = {
             type: ["string", "null"],
             default: null,
             description:
-              "The decider's comment. Required on deny, optional on approve (enforced by use cases).",
+              "The decider's comment. Required on deny and on a recorded approval (the reason), optional on approve (enforced by use cases).",
+          },
+          recordedByStaff: {
+            type: "boolean",
+            description:
+              "True when Facilities staff on the ticket or a Kohost SuperAdmin recorded the client's approval given outside the platform; absent or false otherwise. `decidedBy` is then the staff member and `comment` the reason.",
           },
         },
       },
