@@ -401,6 +401,8 @@ const defs = {
           "monitoringTrouble",
           "bellTrouble",
           "configIssue",
+          "serverOffline",
+          "serverReporting",
         ],
       },
     },

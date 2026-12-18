@@ -65,6 +65,11 @@ export const serverSchema = {
     propertyId: {
       type: "string",
     },
+    installedPropertyId: {
+      type: "string",
+      description:
+        "The Property where the Server physically sits, separate from the Property or Properties it serves. Cloud-only: never sent to the box. Create and Update Server require it; Servers that predate it may lack it until a SuperAdmin sets it.",
+    },
     manufacturer: {
       type: "string",
     },
@@ -96,6 +101,53 @@ export const serverSchema = {
           $ref: "definitions.json#/definitions/date",
         },
       },
+    },
+    offlineSince: {
+      $ref: "definitions.json#/definitions/date",
+    },
+    resumedReportingAt: {
+      $ref: "definitions.json#/definitions/date",
+    },
+    intermittent: {
+      type: "object",
+      description:
+        "Platform-maintained. Present while the Server is an Intermittent Server: it went offline again soon after resuming. Cleared when it reports steadily or stays offline.",
+      properties: {
+        since: {
+          $ref: "definitions.json#/definitions/date",
+        },
+        outageCount: {
+          type: "integer",
+          description:
+            "How many times it has gone offline since `since`, the outage before it became Intermittent included.",
+        },
+      },
+    },
+    ticketSolvePending: {
+      type: "boolean",
+      description:
+        "Platform-maintained. True from the Server going offline until it has reported steadily for the solve delay, when the sweep solves its Offline Server Ticket.",
+    },
+    outageHeld: {
+      type: "boolean",
+      description:
+        "Platform-maintained. True while the Server's current outage, or Intermittent stretch, began in a Maintenance Window and has not been announced. Once the window is over and the Server is still offline, the sweep announces it as a new outage.",
+    },
+    maintenanceStart: {
+      anyOf: [
+        { type: ["string", "object"], format: "date-time" },
+        { type: "null" },
+      ],
+      description:
+        "Start of the Server's Maintenance Window. While the window is in effect, going offline raises no Ticket and support gets no emails. Null when there is none.",
+    },
+    maintenanceEnd: {
+      anyOf: [
+        { type: ["string", "object"], format: "date-time" },
+        { type: "null" },
+      ],
+      description:
+        "End of the Server's Maintenance Window; null or absent means it lasts until cleared. A Server still offline once it ends is ticketed as usual.",
     },
     watts: {
       $ref: "definitions.json#/definitions/watts",
