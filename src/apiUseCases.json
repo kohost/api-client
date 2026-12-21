@@ -1657,6 +1657,16 @@
     }
   ],
   [
+    "ListVendorDirectory",
+    {
+      "http": {
+        "method": "GET",
+        "path": "/vendors/directory"
+      },
+      "description": "The Kohost-internal Vendor directory: every catalog Vendor with Private Details stripped, filtered by name and vendor category. Catalog staff only."
+    }
+  ],
+  [
     "DescribeVendor",
     {
       "http": {
@@ -1675,15 +1685,6 @@
     }
   ],
   [
-    "DeleteVendor",
-    {
-      "http": {
-        "method": "DELETE",
-        "path": "/vendors/:id"
-      }
-    }
-  ],
-  [
     "CreateVendor",
     {
       "http": {
@@ -1698,6 +1699,98 @@
       "http": {
         "method": "PUT",
         "path": "/vendors/:id"
+      }
+    }
+  ],
+  [
+    "DeleteVendor",
+    {
+      "http": {
+        "method": "DELETE",
+        "path": "/vendors/:id"
+      }
+    }
+  ],
+  [
+    "AddVendorDocument",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/vendors/:id/documents"
+      }
+    }
+  ],
+  [
+    "RemoveVendorDocument",
+    {
+      "http": {
+        "method": "DELETE",
+        "path": "/vendors/:id/documents/:documentId"
+      }
+    }
+  ],
+  [
+    "DispatchManagedVendor",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/vendorProfiles/dispatch"
+      },
+      "description": "Dispatch a catalog Vendor to one of the Organization's Properties: creates or extends the Organization's managed vendor for it. Kohost Facilities staff only."
+    }
+  ],
+  [
+    "ConvertToManagedVendor",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/vendorProfiles/:id/convert"
+      },
+      "description": "Convert one of the Organization's custom vendor profiles, in place, into the managed vendor for a catalog Vendor. Kohost Facilities staff and SuperAdmins only."
+    }
+  ],
+  [
+    "DescribeVendorProfile",
+    {
+      "http": {
+        "method": "GET",
+        "path": "/vendorProfiles/:id"
+      }
+    }
+  ],
+  [
+    "ListVendorProfiles",
+    {
+      "http": {
+        "method": "GET",
+        "path": "/vendorProfiles"
+      }
+    }
+  ],
+  [
+    "DeleteVendorProfile",
+    {
+      "http": {
+        "method": "DELETE",
+        "path": "/vendorProfiles/:id"
+      }
+    }
+  ],
+  [
+    "CreateVendorProfile",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/vendorProfiles"
+      }
+    }
+  ],
+  [
+    "UpdateVendorProfile",
+    {
+      "http": {
+        "method": "PUT",
+        "path": "/vendorProfiles/:id"
       }
     }
   ],

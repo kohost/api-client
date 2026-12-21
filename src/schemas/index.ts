@@ -16,6 +16,7 @@ export {
 export { courtesySchema, type CourtesySchema } from "./courtesy.js";
 export { credentialSchema, type CredentialSchema } from "./credential.js";
 export { departmentSchema, type DepartmentSchema } from "./department.js";
+export { divisionSchema, type DivisionSchema } from "./division.js";
 export { dimmerSchema, type DimmerSchema } from "./dimmer.js";
 export { emailMessageSchema, type EmailMessageSchema } from "./emailMessage.js";
 export { energyReportSchema, type EnergyReportSchema } from "./energyReport.js";
@@ -62,6 +63,10 @@ export { smsMessageSchema, type SmsMessageSchema } from "./smsMessage.js";
 export { sosEventSchema, type SOSEventSchema } from "./sosEvent.js";
 export { sosTypeSchema, type SOSTypeSchema } from "./sosType.js";
 export { spaceSchema, type SpaceSchema } from "./space.js";
+export {
+  serviceCategorySchema,
+  type ServiceCategorySchema,
+} from "./serviceCategory.js";
 export { switchSchema, type SwitchSchema } from "./switch.js";
 export { systemSchema, type SystemSchema } from "./system.js";
 export { systemUserSchema, type SystemUserSchema } from "./systemUser.js";
@@ -70,6 +75,14 @@ export { ticketSchema, type TicketSchema } from "./ticket.js";
 export { timeSheetSchema, type TimeSheetSchema } from "./timeSheet.js";
 export { userSchema, type UserSchema, getters as userGetters } from "./user.js";
 export { vendorSchema, type VendorSchema } from "./vendor.js";
+export {
+  vendorCategorySchema,
+  type VendorCategorySchema,
+} from "./vendorCategory.js";
+export {
+  vendorProfileSchema,
+  type VendorProfileSchema,
+} from "./vendorProfile.js";
 export {
   windowCoveringSchema,
   type WindowCoveringSchema,

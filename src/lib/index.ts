@@ -94,6 +94,28 @@ export {
   type KfcStatsWindowBounds,
 } from "./kfcStatsWindow.js";
 export {
+  VENDOR_DOCUMENT_EXPIRING_SOON_DAYS,
+  vendorDocumentExpiry,
+  type VendorDocumentExpiry,
+} from "./vendorDocuments.js";
+export {
+  VENDOR_INSURANCE_TYPES,
+  VENDOR_INSURANCE_TYPE_LABELS,
+  VENDOR_ON_FILE_DETAILS,
+  VENDOR_RATE_UNITS,
+  VENDOR_RATE_UNIT_LABELS,
+  VENDOR_VERIFICATION_DETAILS,
+  isVendorInsuranceType,
+  isVendorRateUnit,
+  missingVerificationDetails,
+  vendorDetailsOnFile,
+  verifiedVendorNeedsUpdatedInfo,
+  type VendorInsuranceType,
+  type VendorOnFileDetail,
+  type VendorRateUnit,
+  type VendorVerificationDetail,
+} from "./vendorPrivateDetails.js";
+export {
   serializeRichTextBody,
   isWellFormedRichText,
   type RichTextContent,
@@ -113,3 +135,22 @@ export {
   type ArchiveImpactItem,
   type PropertyArchiveImpact,
 } from "./properties.js";
+export {
+  DIVISIONS,
+  DIVISION_KEYS,
+  SERVICE_CATEGORIES,
+  SERVICE_CATEGORY_KEYS,
+  VENDOR_CATEGORIES,
+  VENDOR_CATEGORY_KEYS,
+  getServiceCategory,
+  getVendorCategory,
+  isServiceCategoryKey,
+  isVendorCategoryKey,
+  suggestedVendorCategories,
+  type Division,
+  type DivisionKey,
+  type ServiceCategory,
+  type ServiceCategoryKey,
+  type VendorCategory,
+  type VendorCategoryKey,
+} from "./categories.js";

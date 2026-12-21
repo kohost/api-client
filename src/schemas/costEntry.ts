@@ -229,6 +229,14 @@ export const costEntryProperties = {
       "resolved inside the entry's own organization. Customer-facing: " +
       "survives redaction, since naming the vendor reveals no cost.",
   },
+  vendorName: {
+    type: ["string", "null"],
+    description:
+      "The vendor's name, denormalized whenever `vendorId` is written so " +
+      "every viewer can name the vendor engaged, including a Kohost managed " +
+      "vendor the viewer cannot list. Absent when the entry names no vendor. " +
+      "Survives redaction with `vendorId`.",
+  },
   categoryId: {
     type: ["string", "null"],
     default: null,
