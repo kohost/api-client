@@ -108,6 +108,21 @@ export const vendorProfileSchema = {
           description:
             "Kohost staff only: the Vendor's verification evidence is expired or missing, or its mark was removed. Never sent to a client.",
         },
+        organizationExclusion: {
+          type: "object",
+          description:
+            "Kohost staff only: present when this Organization asked Kohost not to use the Vendor. Never sent to a client.",
+          additionalProperties: false,
+          required: ["propertyIds"],
+          properties: {
+            propertyIds: {
+              type: "array",
+              description:
+                "The Properties it must not be used at. Empty means the whole Organization.",
+              items: { type: "string" },
+            },
+          },
+        },
       },
     },
     createdAt: {

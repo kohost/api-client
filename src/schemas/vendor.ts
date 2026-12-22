@@ -77,6 +77,27 @@ const vendorContactSchema = {
   },
 } as const;
 
+const vendorHoursEntrySchema = {
+  type: "object",
+  additionalProperties: false,
+  required: ["day", "open", "close"],
+  properties: {
+    day: {
+      type: "integer",
+      minimum: 0,
+      maximum: 6,
+      description: "Day of the week, 0 = Sunday.",
+    },
+    open: { type: "string", pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+    close: {
+      type: "string",
+      pattern: "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+      description:
+        "24:00 is the end of the day. A close earlier than open is after midnight.",
+    },
+  },
+} as const;
+
 const vendorRateSchema = {
   type: "object",
   additionalProperties: false,
@@ -87,6 +108,22 @@ const vendorRateSchema = {
     description: { type: ["string", "null"], maxLength: 2000 },
     rate: { type: "integer", minimum: 0 },
     unit: { type: "string", enum: VENDOR_RATE_UNITS },
+  },
+} as const;
+
+const vendorOrganizationExclusionSchema = {
+  type: "object",
+  additionalProperties: false,
+  required: ["organizationId", "propertyIds", "reason"],
+  properties: {
+    organizationId: { type: "string", minLength: 1 },
+    propertyIds: {
+      type: "array",
+      description:
+        "The Properties the business must not be used at. Empty means the whole Organization.",
+      items: { type: "string", minLength: 1 },
+    },
+    reason: { type: ["string", "null"], maxLength: 500 },
   },
 } as const;
 
@@ -143,6 +180,13 @@ export const vendorSchema = {
     phone: {
       type: ["string", "null"],
       pattern: "^\\+[0-9]{1,14}$",
+    },
+    hours: {
+      type: ["array", "null"],
+      maxItems: 7,
+      description:
+        "Business hours in the vendor's local time, one entry per open day ordered by day. A day without an entry is closed; null or absent means the hours are unknown.",
+      items: vendorHoursEntrySchema,
     },
     contacts: {
       type: "array",
@@ -226,6 +270,12 @@ export const vendorSchema = {
           items: vendorDocumentSchema,
         },
       },
+    },
+    organizationExclusions: {
+      type: "array",
+      description:
+        "Organizations that asked Kohost not to use this business, one entry each. Staff-only: it never reaches an Organization, and the Vendor directory does not carry it.",
+      items: vendorOrganizationExclusionSchema,
     },
     createdAt: {
       $ref: "definitions.json#/definitions/date",
