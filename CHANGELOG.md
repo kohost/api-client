@@ -1,5 +1,19 @@
 # @kohost/api-client
 
+## 7.54.0
+
+### Minor Changes
+
+- [#1836](https://github.com/kohost/kohost/pull/1836) [`69ba42a`](https://github.com/kohost/kohost/commit/69ba42a28815cd724183f7af0d122e05369d4bd3) Thanks [@itrogers](https://github.com/itrogers)! - Vendor catalog follow-ups: wider catalog search, business hours, staff-only Organization exclusions, and expiry flags on unverified vendors.
+
+  **Catalog search.** The admin Vendor Catalog search matches every word of the query anywhere on the Vendor: name, address, vendor categories, description, certifications, service area, main and contact emails and phones, rates (title, description, amount), and Private Details (legal name, payment terms, notes, insurance carrier and policy number, licence type, number and issuing authority). It runs in the browser over the list the page already loads. The new-vendor duplicate check keeps the strict name / phone / email matcher.
+
+  **Business hours.** A catalog Vendor gains `hours`: at most one `{ day (0 = Sunday), open, close }` entry per open day in the Vendor's local time, `24:00` ending the day, a close earlier than the open meaning after midnight, and `null` meaning unknown. `CreateVendor` and `UpdateVendor` validate and order it; an empty week is stored as `null`. The Company section shows and edits it. Creating a Vendor from a Google Maps pick prefills the hours from `regularOpeningHours` for staff to confirm, edit or remove before saving; nothing refreshes them afterwards. The Vendor directory does not carry `hours`.
+
+  **Organization exclusions.** A catalog Vendor gains `organizationExclusions`: one `{ organizationId, propertyIds, reason }` entry per Organization, an empty `propertyIds` covering the whole Organization. Staff edit it on the admin vendor record through `UpdateVendor`. Where an entry applies, `DispatchManagedVendor` refuses the dispatch and `CreateTicket` / `UpdateTicket` refuse naming the managed vendor as the new assignee; a Ticket with no Property is refused by any entry for its Organization. `ConvertToManagedVendor` refuses converting a custom profile into the Vendor when the profile serves a Property the entry covers. Tickets the vendor already holds, costs, work performers, collaborators and service contracts are not gated, and custom profiles themselves are never affected. Staff reading inside an Organization get `organizationExclusion: { propertyIds }` for that Organization only, on `ListVendorDirectory` entries and on a managed profile's `vendor`, and the assignee picker shows those vendors disabled as "Excluded here". Clients never receive it.
+
+  **Expired paperwork.** The admin Vendor Catalog checks insurance, licence and W-9 expiry on every Vendor, not only Kohost Verified ones. An unverified Vendor with an expired record reads "Needs attention" instead of "Unverified" or "Ready to verify" and counts in that filter; one that is only missing details, or has a record expiring soon, does not.
+
 ## 7.53.0
 
 ### Minor Changes
