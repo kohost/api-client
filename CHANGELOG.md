@@ -1,5 +1,22 @@
 # @kohost/api-client
 
+## 7.55.0
+
+### Minor Changes
+
+- [#1852](https://github.com/kohost/kohost/pull/1852) [`ff863df`](https://github.com/kohost/kohost/commit/ff863df35664e15b263fb5e41b7bef2c51b1b388) Thanks [@itrogers](https://github.com/itrogers)! - Ticket Follow-ups (ADR-0059): `CreateTicketFollowUp` (`POST /tickets/:id/follow-ups`) opens a new Ticket from a solved or closed one, now or as a one-time `CreateTicket` Automation. The server checks access, copies Property, location, Issue, priority, assignee and collaborators, and writes the "Follow up to ticket #N" line. The app offers it from the closed and solved footers, in the Organization view and the concierge workspace. The dialog summarizes what the new Ticket will copy and who will be on it.
+
+  Also changes existing behaviour:
+
+  - Scheduled and recurring Tickets fall back to the Issue's default assignee, then to unassigned, when the stored assignee can't be assigned. Collaborators who were deleted, or Facilities staff who may no longer be on the Ticket, are dropped instead of failing the run.
+  - `DescribeTicket` admits the Property's Facilities Manager to Tickets they are not on. Read only.
+  - A requester chosen by Kohost staff can no longer be a User with an unverified `@kohost.io` address.
+  - `UpdateMessageReadStatus` (`POST /tickets/:id/readAll`) now refuses a caller who may not open the Ticket. It used to return the Ticket to anyone with the Concierge feature at its Property. It shares one check with `DescribeTicket`.
+  - The Upcoming editor keeps a scheduled Ticket's stored date and priority. West of UTC it opened a day early, and it showed the Issue's priority; saving wrote both.
+  - The app hides reply and edit controls from someone who can only read a Ticket, and a refused write no longer replaces a Ticket they can still open.
+  - Escape closes an open mention list in the ticket composer before it closes the surrounding dialog.
+  - "Close ticket" on a solved Ticket asks for confirmation before closing it.
+
 ## 7.54.0
 
 ### Minor Changes
