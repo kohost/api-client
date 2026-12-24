@@ -818,6 +818,15 @@
     }
   ],
   [
+    "CreateTicketFollowUp",
+    {
+      "http": {
+        "method": "POST",
+        "path": "/tickets/:id/follow-ups"
+      }
+    }
+  ],
+  [
     "CreateTicketMessage",
     {
       "http": {
