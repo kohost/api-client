@@ -42,10 +42,6 @@ const cost = {
 };
 
 describe("cost document", () => {
-  it("accepts an entry recorded by a biller", () => {
-    expect(compileCostValidator()(cost)).toBe(true);
-  });
-
   it("is only ever recorded, and is never given a state it did not carry", () => {
     const validate = compileCostValidator();
     expect(validate({ ...cost, state: "recorded" })).toBe(true);

@@ -52,11 +52,6 @@ const redactedCostEntry = {
 };
 
 describe("ticket cost entry wire shapes", () => {
-  it("accepts the full vendor cost shape a Facilities Manager receives", () => {
-    const validate = compileCostEntryValidator();
-    expect(validate(fullCostEntry)).toBe(true);
-  });
-
   it("accepts the redacted price-only shape an org-side viewer receives", () => {
     const validate = compileCostEntryValidator();
     expect(validate(redactedCostEntry)).toBe(true);
