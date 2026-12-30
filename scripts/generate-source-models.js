@@ -280,7 +280,7 @@ loadSchemas().then(async (schemas) => {
       const useCaseFileName =
         useCase.charAt(0).toLowerCase() + useCase.slice(1);
       useCaseNames.push(useCaseFileName);
-      const code = generateUseCaseCode(useCase, data.http, data.description);
+      const code = generateUseCaseCode(useCase, data);
       writeFileIfChanged(
         path.join(USE_CASES_DIR, `${useCaseFileName}.ts`),
         await formatCode(code),
@@ -489,10 +489,26 @@ export * as UseCases from "./useCases/index.js";
 `;
 }
 
+// A use case can be sent without `data` or `query` when the schema asks for
+// nothing.
+function requiresFields(schema) {
+  if (typeof schema !== "object") return false;
+  return (
+    Boolean(schema.required?.length) ||
+    Boolean(schema.allOf?.some(requiresFields)) ||
+    Boolean(schema.anyOf?.every(requiresFields)) ||
+    Boolean(schema.oneOf?.every(requiresFields))
+  );
+}
+
+function configField(name, schema, typeName, looseType) {
+  if (schema && requiresFields(schema)) return `${name}: ${typeName};`;
+  return `${name}?: ${schema ? typeName : looseType} | null;`;
+}
+
 function generateUseCaseCode(
   useCase,
-  { method, path: endpoint },
-  description = "",
+  { http: { method, path: endpoint }, description = "", request, query, reply },
 ) {
   const pathParams =
     endpoint.match(/:[a-zA-Z0-9]+/g)?.map((param) => param.replace(":", "")) ||
@@ -502,23 +518,45 @@ function generateUseCaseCode(
   const classId = `${useCase.charAt(0).toUpperCase() + useCase.slice(1)}Command`;
 
   const hasPathParams = pathParams.length > 0;
-  const dataType = hasPathParams
+  const looseDataType = hasPathParams
     ? `{ ${pathParams.map((p) => `${p}: string`).join("; ")}; [key: string]: unknown }`
     : "Record<string, unknown> | unknown[]";
+  const looseQueryType = "Record<string, unknown>";
 
+  const dataType = request ? `${classId}Data` : looseDataType;
+  const queryType = query ? `${classId}Query` : looseQueryType;
+
+  // JSON is valid TypeScript type syntax, so a schema is written as it is.
+  const schemaTypes = Object.entries({
+    Data: request,
+    Query: query,
+    Reply: reply,
+  })
+    .filter(([, schema]) => schema)
+    .map(
+      ([suffix, schema]) =>
+        `export type ${classId}${suffix} = FromUseCaseSchema<${JSON.stringify(schema)}>;\n`,
+    )
+    .join("");
+
+  // `let` below is wider than the config's own type: a required field is still
+  // checked for, as callers may be JavaScript.
   return `${banner}
 
+import type { FromUseCaseSchema } from "../lib/useCaseDefinition.js";
+
+${schemaTypes}
 export interface ${classId}Config {
-  data?: ${dataType} | null;
+  ${configField("data", request, dataType, looseDataType)}
   headers?: Record<string, string> | null;
-  query?: Record<string, unknown> | null;
+  ${configField("query", query, queryType, looseQueryType)}
 }
 
 export interface ${classId}RequestConfig {
   method: "${httpMethod}";
   url: string;
   data: ${dataType} | null;
-  params: Record<string, unknown> | null;
+  params: ${queryType} | null;
   headers: Record<string, string> | null;
   [key: string]: unknown;
 }
@@ -527,9 +565,11 @@ export interface ${classId}RequestConfig {
  * ${description}
  */
 export class ${classId} {
+  /** Type only: the body of the reply, for \`CommandReplyData\`. */
+  declare readonly __reply?: ${classId}Reply;
   url: string;
   data: ${dataType} | null;
-  query: Record<string, unknown> | null;
+  query: ${queryType} | null;
   headers: Record<string, string> | null;
   config: ${classId}RequestConfig;
 
@@ -540,7 +580,7 @@ export class ${classId} {
   constructor(commandConfig: ${classId}Config, options: Record<string, unknown> = {}) {
     const pathParams = ${classId}.params;
 
-    let { data, query, headers } = commandConfig ?? {};
+    let { data, query, headers }: { data?: ${dataType} | null; query?: ${queryType} | null; headers?: Record<string, string> | null } = commandConfig ?? {};
 
     if (typeof data === "undefined") data = null;
     if (typeof query === "undefined") query = null;

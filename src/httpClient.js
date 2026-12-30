@@ -1,3 +1,12 @@
+/**
+ * @typedef {Object} RequestConfig
+ * @property {string} url
+ * @property {string} [method]
+ * @property {unknown} [data]
+ * @property {object | null} [params]
+ * @property {Record<string, string> | null} [headers]
+ */
+
 /** @param {Response} response */
 function readJsonBody(response) {
   return response.json().catch((error) => {
@@ -23,16 +32,16 @@ export class KohostHTTPClient {
   #onSuccess;
   #onError;
 
-  /** 
-  @param {Object} options - The options to create the client
-  @param {String} options.organizationId - The organization ID
-  @param {String} options.propertyId - The property ID
-  @param {String | URL} options.url - The base URL for the API endpint
-  @param {String} options.apiKey - The API key to use for requests
-   @param {Headers} options.headers - Additional headers to send with each request
-  @param {Function} options.onSuccess - A callback to handle successful responses
-  @param {Function} options.onError - A callback to handle errors
-  */
+  /**
+   * @param {Object} options - The options to create the client
+   * @param {string | URL} options.url - The base URL for the API endpoint
+   * @param {string | null} [options.organizationId] - The organization ID
+   * @param {string | null} [options.propertyId] - The property ID
+   * @param {string} [options.apiKey] - The API key to use for requests
+   * @param {Headers | Record<string, string>} [options.headers] - Additional headers to send with each request
+   * @param {(response: any) => any} [options.onSuccess] - A callback to handle successful responses
+   * @param {(error: any) => any} [options.onError] - A callback to handle errors
+   */
   constructor(
     options = {
       url: "",
@@ -140,10 +149,11 @@ export class KohostHTTPClient {
   }
 
   /**
-   * @typedef {keyof typeof import('./useCases')} CommandName
-   * @typedef {import('./useCases')[CommandName]} Command
+   * Resolves to the whole reply. A list also carries the `query` it answers.
    *
+   * @template {{ config: RequestConfig }} Command
    * @param {Command} command
+   * @returns {Promise<{ data: import('./lib/useCaseDefinition.js').CommandReplyData<Command>, query?: unknown }>}
    */
   async send(command) {
     const commandConfig = command.config;
@@ -193,7 +203,7 @@ export class KohostHTTPClient {
   }
 
   /**
-   * @param {Command} config
+   * @param {RequestConfig} config
    * @returns {Request}
    */
   createRequest(config) {

@@ -1,5 +1,6 @@
 import defs, { ISODateString } from "./definitions";
 import type { FromSchema } from "json-schema-to-ts";
+import type { mediaFileSchema } from "./mediaFile";
 
 export const categorySchema = {
   $schema: "http://json-schema.org/draft-07/schema",
@@ -75,7 +76,7 @@ export const categorySchema = {
 export type CategorySchema = FromSchema<
   typeof categorySchema,
   {
-    references: [typeof defs];
+    references: [typeof defs, typeof mediaFileSchema];
     deserialize: [
       {
         pattern: {

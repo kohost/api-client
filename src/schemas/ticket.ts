@@ -227,15 +227,17 @@ const redactedCostEntrySchema = {
       description: "ISO 4217 currency code of the entry's amounts.",
     },
     price: {
-      type: ["integer", "null"],
-      minimum: 0,
+      type: ["object", "null"],
+      additionalProperties: false,
+      required: ["amount"],
       description:
-        "The entry's stored customer price in integer cents — the whole of " +
-        "what an org-side viewer receives, flattened out of the stored " +
-        "price phase so none of its recording metadata comes with it. Null " +
-        "while the entry is a Pending cost: the org sees pricing is owed, " +
-        "and nothing else until it lands.",
+        "The entry's stored customer price, the only amount an org-side " +
+        "viewer receives. Null while the entry is a Pending cost: the org " +
+        "sees pricing is owed, and nothing else until it lands.",
+      properties: costEntryProperties.price.properties,
     },
+    vendorId: costEntryProperties.vendorId,
+    vendorName: costEntryProperties.vendorName,
     createdAt: {
       $ref: "definitions.json#/definitions/date",
       description:

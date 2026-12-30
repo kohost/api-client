@@ -5,10 +5,10 @@ import {
   DIVISIONS,
   SERVICE_CATEGORIES,
   VENDOR_CATEGORIES,
-} from "../lib/categories";
-import { divisionSchema } from "./division";
-import { serviceCategorySchema } from "./serviceCategory";
-import { vendorCategorySchema } from "./vendorCategory";
+} from "../../src/lib/categories";
+import { divisionSchema } from "../../src/schemas/division";
+import { serviceCategorySchema } from "../../src/schemas/serviceCategory";
+import { vendorCategorySchema } from "../../src/schemas/vendorCategory";
 
 const ajv = new Ajv({ allErrors: true });
 

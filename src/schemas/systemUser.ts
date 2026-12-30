@@ -1,5 +1,8 @@
 import defs, { ISODateString } from "./definitions";
 import type { FromSchema } from "json-schema-to-ts";
+import type { identificationSchema } from "./identification";
+import type { mediaFileSchema } from "./mediaFile";
+import type { paymentSchema } from "./payment";
 
 export const systemUserSchema = {
   $schema: "http://json-schema.org/draft-07/schema",
@@ -129,7 +132,12 @@ export const systemUserSchema = {
 export type SystemUserSchema = FromSchema<
   typeof systemUserSchema,
   {
-    references: [typeof defs];
+    references: [
+      typeof defs,
+      typeof mediaFileSchema,
+      typeof identificationSchema,
+      typeof paymentSchema,
+    ];
     deserialize: [
       {
         pattern: {

@@ -10,7 +10,7 @@ import {
   SERVICE_CATEGORY_KEYS,
   suggestedVendorCategories,
   VENDOR_CATEGORY_KEYS,
-} from "./categories";
+} from "../../src/lib/categories";
 
 describe("Divisions, service categories and vendor categories", () => {
   it("have unique keys within each list", () => {

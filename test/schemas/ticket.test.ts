@@ -48,13 +48,43 @@ const redactedCostEntry = {
   id: "cost_1",
   description: "HVAC part",
   currency: "USD",
-  price: 12000,
+  price: fullCostEntry.price,
+  vendorId: "vnd_1",
+  vendorName: "Ace Plumbing",
+  voided: false,
+  settled: false,
 };
 
 describe("ticket cost entry wire shapes", () => {
-  it("accepts the redacted price-only shape an org-side viewer receives", () => {
+  it.each([
+    ["a full entry", fullCostEntry, [true, false]],
+    [
+      "a full Pending cost",
+      { ...fullCostEntry, price: null, estimate: null },
+      [true, false],
+    ],
+    ["a redacted entry", redactedCostEntry, [false, true]],
+    [
+      "a redacted Pending cost",
+      { ...redactedCostEntry, price: null },
+      [false, true],
+    ],
+  ])("matches %s with one branch only", (_what, entry, matches) => {
+    const branches = [0, 1].map((index) =>
+      compileEntryValidator(
+        `ticket.json#/properties/costs/items/oneOf/${index}`,
+      ),
+    );
+    // A copy: a branch compiled alone fills its defaults in.
+    expect(
+      branches.map((validate) => validate(structuredClone(entry))),
+    ).toEqual(matches);
+  });
+
+  it("accepts the redacted shape an org-side viewer receives, priced or pending", () => {
     const validate = compileCostEntryValidator();
     expect(validate(redactedCostEntry)).toBe(true);
+    expect(validate({ ...redactedCostEntry, price: null })).toBe(true);
   });
 
   it("accepts a Draft cost: the vendor's side, no customer price, who drafted it", () => {
@@ -114,9 +144,8 @@ describe("ticket cost entry wire shapes", () => {
     expect(validate(withReferences)).toBe(true);
   });
 
-  it("rejects a redacted entry carrying either reference", () => {
+  it("rejects a redacted entry carrying a work item reference", () => {
     const validate = compileCostEntryValidator();
-    expect(validate({ ...redactedCostEntry, vendorId: "vnd_1" })).toBe(false);
     expect(validate({ ...redactedCostEntry, workItemId: "wrk_1" })).toBe(false);
   });
 

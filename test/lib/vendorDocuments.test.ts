@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   VENDOR_DOCUMENT_EXPIRING_SOON_DAYS,
   vendorDocumentExpiry,
-} from "./vendorDocuments.js";
+} from "../../src/lib/vendorDocuments.js";
 
 const NOW = new Date("2026-08-17T12:00:00.000Z");
 const daysFromNow = (days: number) =>

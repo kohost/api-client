@@ -6,7 +6,7 @@ import {
   missingVerificationDetails,
   vendorDetailsOnFile,
   verifiedVendorNeedsUpdatedInfo,
-} from "./vendorPrivateDetails.js";
+} from "../../src/lib/vendorPrivateDetails.js";
 
 describe("VENDOR_INSURANCE_TYPES", () => {
   it("is the coverage set the catalog records", () => {
